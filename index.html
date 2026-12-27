@@ -1,0 +1,10 @@
+<!doctype html><meta charset=utf-8><title>Orca plugin test</title>
+<body style="font-family:sans-serif"><h1>Orca plugin test</h1><pre id=out>waiting</pre>
+<script>
+const out=document.getElementById('out');const id='0xmrxp-'+Math.random().toString(36).slice(2);
+function send(m){parent.postMessage(Object.assign({originId:id},m),'*')}
+addEventListener('message',e=>{const d=e.data||{};out.textContent+='\nmsg '+JSON.stringify(Object.keys(d));
+if(d._registered){send({_event:'orca:plugin:init',_requestId:'1',payload:{}})}
+if(d._response==='orca:plugin:init'){const p=d.payload||{};out.textContent+='\nINIT tokenLength='+(p.token?p.token.length:0)+' user='+(p.user&&p.user.email?p.user.email:'none')}});
+send({_register:true});
+</script></body>
